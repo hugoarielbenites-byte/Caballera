@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perspectiva Caballera - Cuestionario</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Courier New', monospace;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a3a, #2c3e50);
+            color: var(--light);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border: 1px solid var(--secondary);
+            box-shadow: 0 0 20px rgba(52, 152, 219, 0.3);
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--light);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        h2 {
+            font-size: 1.8rem;
+            color: var(--secondary);
+            margin-bottom: 5px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--success);
+            margin-top: 10px;
+        }
+        
+        .quiz-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(450px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .question-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .question-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--secondary);
+        }
+        
+        .question-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--secondary);
+            box-shadow: 0 8px 25px rgba(52, 152, 219, 0.4);
+        }
+        
+        .question-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .question-number {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            font-weight: bold;
+            margin-right: 15px;
+            font-size: 1.2rem;
+            box-shadow: 0 0 10px rgba(231, 76, 60, 0.5);
+        }
+        
+        .question-text {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--light);
+            line-height: 1.4;
+        }
+        
+        .answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            margin-top: 15px;
+            padding: 0 15px;
+        }
+        
+        .answer.active {
+            max-height: 500px;
+            padding: 15px;
+        }
+        
+        .answer-content {
+            color: var(--light);
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+        
+        .toggle-btn {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .toggle-btn:hover {
+            background: var(--primary);
+            box-shadow: 0 0 10px rgba(52, 152, 219, 0.7);
+        }
+        
+        .toggle-btn::after {
+            content: "▼";
+            font-size: 0.8rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .toggle-btn.active::after {
+            transform: rotate(180deg);
+        }
+        
+        .difficulty {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        
+        .easy {
+            background: var(--success);
+            color: white;
+        }
+        
+        .medium {
+            background: #f39c12;
+            color: white;
+        }
+        
+        .hard {
+            background: var(--accent);
+            color: white;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: var(--light);
+            font-size: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .concepts {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 30px 0;
+            justify-content: center;
+        }
+        
+        .concept {
+            background: rgba(52, 152, 219, 0.2);
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 1rem;
+            border: 1px solid var(--secondary);
+        }
+        
+        @media (max-width: 768px) {
+            .quiz-container {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Perspectiva Caballera</h1>
+            <h2>Dibujo Técnico</h2>
+            <p class="subtitle">Prof. Benites Hugo - Cuestionario Interactivo</p>
+            
+            <div class="concepts">
+                <div class="concept">Proyección Paralela Oblicua</div>
+                <div class="concept">Verdadera Magnitud</div>
+                <div class="concept">Coeficiente de Reducción</div>
+                <div class="concept">Ejes X, Y, Z</div>
+                <div class="concept">Ángulo 135°</div>
+            </div>
+        </header>
+        
+        <div class="quiz-container">
+            <!-- Pregunta 1 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-number">1</div>
+                    <div class="question-text">
+                        Defina qué es la perspectiva caballera y explique qué significa que utilice una proyección paralela oblicua.
+                        <span class="difficulty medium">Media</span>
+                    </div>
+                </div>
+                <button class="toggle-btn">Ver respuesta</button>
+                <div class="answer">
+                    <div class="answer-content">
+                        La perspectiva caballera es un sistema de representación que utiliza la proyección paralela oblicua. 
+                        "Paralela" significa que los rayos visuales del observador son paralelos entre sí (forman un cilindro), 
+                        a diferencia de la perspectiva cónica donde confluyen en un punto. "Oblicua" indica que no es ortogonal, 
+                        permitiendo ver el volumen del objeto y tener una percepción inmediata de su aspecto.
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pregunta 2 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-number">2</div>
+                    <div class="question-text">
+                        ¿Qué diferencia fundamental existe entre la perspectiva caballera y la perspectiva cónica?
+                        <span class="difficulty easy">Fácil</span>
+                    </div>
+                </div>
+                <button class="toggle-btn">Ver respuesta</button>
+                <div class="answer">
+                    <div class="answer-content">
+                        En la perspectiva caballera los rayos visuales son paralelos entre sí (forman un cilindro), 
+                        mientras que en la perspectiva cónica los rayos visuales confluyen en un punto (el vértice del cono).
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pregunta 3 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-number">3</div>
+                    <div class="question-text">
+                        ¿Qué plano se ve en Verdadera Magnitud en la perspectiva caballera y qué ejes lo forman?
+                        <span class="difficulty easy">Fácil</span>
+                    </div>
+                </div>
+                <button class="toggle-btn">Ver respuesta</button>
+                <div class="answer">
+                    <div class="answer-content">
+                        En la perspectiva caballera, el plano frontal se ve en Verdadera Magnitud. 
+                        Este plano está formado por los ejes X (anchura) y Z (altura), que forman un ángulo de 90° entre sí.
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pregunta 4 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-number">4</div>
+                    <div class="question-text">
+                        ¿Qué ángulo se suele utilizar para el eje Y y por qué es importante el coeficiente de reducción?
+                        <span class="difficulty medium">Media</span>
+                    </div>
+                </div>
+                <button class="toggle-btn">Ver respuesta</button>
+                <div class="answer">
+                    <div class="answer-content">
+                        Normalmente se utiliza un ángulo de 135° para el eje Y (profundidad). 
+                        El coeficiente de reducción (generalmente 1/2 o 0.5) se aplica a las medidas en este eje 
+                        para mitigar la deformación producida por la perspectiva, haciendo que la representación sea más armónica.
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pregunta 5 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-number">5</div>
+                    <div class="question-text">
+                        ¿Cuáles son los coeficientes de reducción más comunes y qué significa cada uno?
+                        <span class="difficulty medium">Media</span>
+                    </div>
+                </div>
+                <button class="toggle-btn">Ver respuesta</button>
+                <div class="answer">
+                    <div class="answer-content">
+                        Los coeficientes de reducción más comunes son:
+                        <br>• 1:2 (multiplica las medidas por 0.5)
+                        <br>• 2:3 (multiplica las medidas por 0.66)
+                        <br>• 3:4 (multiplica las medidas por 0.75)
+                        <br>Estos coeficientes se aplican solo al eje Y (profundidad) para reducir la deformación perspectiva.
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pregunta 6 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-number">6</div>
+                    <div class="question-text">
+                        Describa el procedimiento paso a paso para realizar una perspectiva caballera.
+                        <span class="difficulty hard">Difícil</span>
+                    </div>
+                </div>
+                <button class="toggle-btn">Ver respuesta</button>
+                <div class="answer">
+                    <div class="answer-content">
+                        1. Dibujar los ejes X y Z formando 90° (plano frontal en verdadera magnitud).
+                        <br>2. Dibujar el eje Y con el ángulo deseado (normalmente 135°).
+                        <br>3. Dibujar la vista frontal del objeto en el plano XZ con medidas reales.
+                        <br>4. Desde los vértices, trazar líneas paralelas al eje Y aplicando el coeficiente de reducción.
+                        <br>5. Completar las aristas traseras con líneas paralelas a los ejes X y Z.
+                        <br>6. Remarcar la figura resultante.
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pregunta 7 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-number">7</div>
+                    <div class="question-text">
+                        ¿Qué ventajas ofrece la perspectiva caballera frente a otros sistemas de representación?
+                        <span class="difficulty medium">Media</span>
+                    </div>
+                </div>
+                <button class="toggle-btn">Ver respuesta</button>
+                <div class="answer">
+                    <div class="answer-content">
+                        La perspectiva caballera es frecuentemente utilizada por su facilidad de ejecución y porque permite observar 
+                        en su verdadera magnitud la vista frontal de un objeto. Además, al utilizar proyecciones oblicuas, 
+                        permite ver el volumen del objeto y tener una percepción inmediata de su aspecto.
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pregunta 8 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-number">8</div>
+                    <div class="question-text">
+                        ¿Por qué la perspectiva caballera recibe ese nombre?
+                        <span class="difficulty easy">Fácil</span>
+                    </div>
+                </div>
+                <button class="toggle-btn">Ver respuesta</button>
+                <div class="answer">
+                    <div class="answer-content">
+                        Este tipo de proyección se denomina de esa forma porque la representación se asemeja a una vista elevada, 
+                        como si observáramos desde el punto de vista de un jinete a caballo.
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pregunta 9 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-number">9</div>
+                    <div class="question-text">
+                        ¿Qué sucede cuando se dibuja una perspectiva caballera sin aplicar coeficiente de reducción?
+                        <span class="difficulty medium">Media</span>
+                    </div>
+                </div>
+                <button class="toggle-btn">Ver respuesta</button>
+                <div class="answer">
+                    <div class="answer-content">
+                        Cuando se dibuja sin coeficiente de reducción, la perspectiva resulta bastante deformada. 
+                        El coeficiente de reducción se aplica precisamente para mitigar esta deformación producida por la perspectiva.
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pregunta 10 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-number">10</div>
+                    <div class="question-text">
+                        ¿Qué diferencia existe entre la perspectiva caballera y otros sistemas axonométricos?
+                        <span class="difficulty hard">Difícil</span>
+                    </div>
+                </div>
+                <button class="toggle-btn">Ver respuesta</button>
+                <div class="answer">
+                    <div class="answer-content">
+                        La diferencia con los otros sistemas axonométricos radica en que en la caballera uno de los planos 
+                        (normalmente el plano frontal formado por los ejes X y Z) se ve en Verdadera Magnitud, 
+                        mientras que en otros sistemas axonométricos esto no ocurre.
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pregunta 11 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-number">11</div>
+                    <div class="question-text">
+                        Explique por qué en la perspectiva caballera se utiliza una proyección oblicua en lugar de una ortogonal.
+                        <span class="difficulty medium">Media</span>
+                    </div>
+                </div>
+                <button class="toggle-btn">Ver respuesta</button>
+                <div class="answer">
+                    <div class="answer-content">
+                        Utilizar una proyección oblicua en lugar de una ortogonal (como en el sistema diédrico) 
+                        permite ver el volumen del objeto y tener una percepción inmediata de su aspecto tridimensional.
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pregunta 12 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-number">12</div>
+                    <div class="question-text">
+                        ¿Cómo afecta el ángulo de inclinación de los rayos proyectantes a la representación?
+                        <span class="difficulty hard">Difícil</span>
+                    </div>
+                </div>
+                <button class="toggle-btn">Ver respuesta</button>
+                <div class="answer">
+                    <div class="answer-content">
+                        Debido al uso de las proyecciones oblicuas, la profundidad del objeto depende del ángulo de inclinación 
+                        de los rayos proyectantes. A mayor ángulo, menor longitud, por ello hay que aplicar un coeficiente de reducción.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Dibujo Técnico - Perspectiva Caballera - Prof. Benites Hugo</p>
+            <p>Cuestionario interactivo - Haga clic en "Ver respuesta" para mostrar/ocultar las soluciones</p>
+        </footer>
+    </div>
+
+    <script>
+        // Funcionalidad para mostrar/ocultar respuestas
+        document.querySelectorAll('.toggle-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const answer = this.nextElementSibling;
+                answer.classList.toggle('active');
+                this.classList.toggle('active');
+                this.textContent = answer.classList.contains('active') ? 
+                    'Ocultar respuesta' : 'Ver respuesta';
+            });
+        });
+        
+        // Efecto de aparición escalonada para las tarjetas
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.question-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        });
+    </script>
+</body>
+</html>
